@@ -2,7 +2,7 @@
 requires = ["setuptools", "cython"]
 
 [project]
-name = "future"
+name = "future315"
 version = "0.1.0"
 
 [tool.setuptools]
@@ -10,8 +10,8 @@ package-dir = {"" = "src"}
 packages = {find = {where = ["src"]}}
 
 [[tool.setuptools.ext-modules]]
-name = "future.core"
-sources = ["src/future/core.pyx"]
+name = "future315"
+sources = ["src/future315.pyx"]
 
 [tool.pyright]
 ignore = ["**/*.pyx"]

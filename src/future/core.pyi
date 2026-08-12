@@ -1,7 +1,7 @@
-from types import GenericAlias
-from typing import Any, final, overload, Self
 from _collections_abc import Iterable, Iterator, Mapping, dict_keys, dict_values, dict_items
 from _typeshed import SupportsKeysAndGetItem
+from types import GenericAlias
+from typing import Any, final, overload, Self
 
 class frozendict[KT, VT](Mapping[KT, VT]):
     """
@@ -31,7 +31,6 @@ class frozendict[KT, VT](Mapping[KT, VT]):
     def __new__(
         cls: type[frozendict[str, VT]], iterable: Iterable[tuple[str, VT]], /, **kwargs: VT
     ) -> frozendict[str, VT]: ...
-    def __init__(self) -> None: ...
     def copy(self) -> frozendict[KT, VT]: ...
     @overload
     @classmethod

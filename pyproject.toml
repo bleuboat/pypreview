@@ -13,5 +13,9 @@ packages = {find = {where = ["src"]}}
 name = "future.core"
 sources = ["src/future/core.pyx"]
 
+[tool.pyright]
+ignore = ["**/*.pyx"]
+
 [tool.ruff.lint]
-ignore = ["ALL"]
+exclude = ["**/*.pyx"]
+ignore = ["I001"]

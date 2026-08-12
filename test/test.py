@@ -6,8 +6,11 @@ print(hash(frozen))
 print(hash(frozen))
 
 MISSING = sentinel("MISSING", repr="<MISSING>")
+print(MISSING)
+print(MISSING.__name__)
+print(MISSING.__module__)
 
-def example(default: int | MISSING = sentinel("MISSING")):
+def example(default: int | MISSING = MISSING):
     if default == MISSING:
         default = 0
     return default

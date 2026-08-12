@@ -2,28 +2,48 @@
 
 import sys, typing
 
-class frozendict:
-    def __init__(self, *args, **kwargs) -> None:
-        self._dict = dict(*args, **kwargs)
+cdef class frozendict:
+    cdef readonly dict _dict
+    cdef readonly Py_ssize_t _cached_hash
 
-    def copy(self):
-        return self
+    def __cinit__(self, *args, **kwargs):
+        self._dict = dict(*args, **kwargs)
+        self._cached_hash = -1
 
     @classmethod
-    def fromkeys(cls, iterable, value=None, /):
+    def fromkeys(cls, iterable, value=None):
         return cls({item: value for item in iterable})
 
-    def get(self, key, default=None, /):
+    cpdef frozendict copy(self):
+        return self
+
+    cpdef object get(self, key, default=None):
         return self._dict.get(key, default)
 
-    def keys(self):
+    cpdef object keys(self):
         return self._dict.keys()
 
-    def values(self):
+    cpdef object values(self):
         return self._dict.values()
 
-    def items(self):
+    cpdef object items(self):
         return self._dict.items()
+
+    cdef Py_ssize_t _hash(self):
+        if self._cached_hash != -1:
+            return self._cached_hash
+        cdef Py_ssize_t h = 0
+        cdef object k, v
+        for k, v in self._dict.items():
+            p = hash(k) + hash(v)
+            h ^= ((p ^ 89869747) ^ (p << 16)) * 3644798167
+        h ^= 1927868237
+        h ^= (h >> 11) ^ (h >> 25);
+        h = h * 69069 + 907133923;
+        if h == -1:
+            h = 590923713
+        self._cached_hash = h
+        return h
 
     def __repr__(self):
         return f"{type(self).__name__}({self._dict!r})"
@@ -40,8 +60,11 @@ class frozendict:
     def __iter__(self):
         return self._dict.__iter__()
 
-    def __hash__(self) -> int:
-        return hash(frozenset(hash(k) + hash(v) for k, v in self.items()))
+    def __contains__(self, key):
+        return self._dict.__contains__(key)
+
+    def __hash__(self):
+        return self._hash()
 
     def __or__(self, value, /):
         if isinstance(value, frozendict):
@@ -53,14 +76,26 @@ class frozendict:
             return type(self)(value._dict | self._dict)
         return value | self._dict
 
-class sentinel:
-    def __new__(cls, name, /, *, repr=None):
-        self = super().__new__(cls)
+    def __eq__(self, other):
+        if isinstance(other, frozendict):
+            return self._dict == other._dict
+        return self._dict == other
+
+    def __ne__(self, other):
+        if isinstance(other, frozendict):
+            return self._dict != other._dict
+        return self._dict != other
+
+cdef class sentinel:
+    cdef readonly str name
+    cdef readonly str module
+    cdef readonly object repr
+
+    def __cinit__(self, str name, /, *, object repr=None):
         self.name = name
         self.module = sys._getframemodulename()
         self.repr = repr
-        return self
-    
+
     @property
     def __name__(self):
         return self.name
@@ -74,13 +109,13 @@ class sentinel:
             return self.repr
         return self.name
 
-    def __copy__(self, /):
+    cpdef sentinel __copy__(self):
         return self
 
-    def __deepcopy__(self, memo, /):
+    cpdef sentinel __deepcopy__(self, memo):
         return self
 
-    def __reduce__(self):
+    cpdef object __reduce__(self):
         return (sentinel, (self.name,))
 
     def __or__(self, other, /):
@@ -90,7 +125,11 @@ class sentinel:
         return typing.Union[other, self]
 
     def __eq__(self, value):
-        return isinstance(value, sentinel) and self.name == value.name
+        if not isinstance(value, sentinel):
+            return False
+        return self.name == (<sentinel>value).name
 
     def __ne__(self, value):
-        return not isinstance(value, sentinel) or self.name != value.name
+        if not isinstance(value, sentinel):
+            return True
+        return self.name != (<sentinel>value).name

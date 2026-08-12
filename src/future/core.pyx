@@ -1,6 +1,6 @@
 # cython: language_level=3
 
-import sys, typing
+import sys, typing, types
 
 cdef class frozendict:
     cdef readonly dict _dict
@@ -85,6 +85,8 @@ cdef class frozendict:
         if isinstance(other, frozendict):
             return self._dict != other._dict
         return self._dict != other
+
+    __class_getitem__ = classmethod(types.GenericAlias)
 
 cdef class sentinel:
     cdef readonly str name

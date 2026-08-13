@@ -105,6 +105,10 @@ cdef class sentinel:
     @property
     def __module__(self):
         return self.module
+    
+    @__module__.setter
+    def __module__(self, value):
+        self.module = value
 
     def __repr__(self):
         if self.repr is not None:

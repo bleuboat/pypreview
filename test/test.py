@@ -9,6 +9,8 @@ MISSING = sentinel("MISSING", repr="<MISSING>")
 print(MISSING)
 print(MISSING.__name__)
 print(MISSING.__module__)
+MISSING.__module__ = "builtins"
+print(MISSING.__module__)
 
 def example(default: int | MISSING = MISSING):
     if default == MISSING:

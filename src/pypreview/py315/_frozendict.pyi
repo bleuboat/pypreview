@@ -1,7 +1,7 @@
 from _collections_abc import Iterable, Iterator, Mapping, dict_keys, dict_values, dict_items
 from _typeshed import SupportsKeysAndGetItem
 from types import GenericAlias
-from typing import Any, final, overload, Self
+from typing import Any, overload
 
 class frozendict[KT, VT](Mapping[KT, VT]):
     """
@@ -58,18 +58,3 @@ class frozendict[KT, VT](Mapping[KT, VT]):
     def __ror__[T1, T2](self, value: dict[T1, T2], /) -> dict[KT | T1, VT | T2]: ...
     @overload
     def __ror__[T1, T2](self, value: frozendict[T1, T2], /) -> frozendict[KT | T1, VT | T2]: ...
-
-@final
-class sentinel:
-    """
-    sentinel(name, /, *, repr=None)
-
-    Create a unique sentinel object with the given name.
-    """
-    __name__: str
-    __module__: str
-    def __new__(cls, name: str, /, *, repr: str | None = None) -> Self: ...
-    def __copy__(self, /) -> Self: ...
-    def __deepcopy__(self, memo: Any, /) -> Self: ...
-    def __or__(self, other: Any, /) -> Any: ...
-    def __ror__(self, other: Any, /) -> Any: ...

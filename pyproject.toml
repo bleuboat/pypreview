@@ -1,21 +1,19 @@
 [build-system]
 requires = ["setuptools", "cython"]
+build-backend = "setuptools.build_meta"
 
 [project]
-name = "future315"
-version = "0.1.0"
+name = "pypreview"
+version = "0.2.0"
+
+[tool]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
 packages = {find = {where = ["src"]}}
 
-[[tool.setuptools.ext-modules]]
-name = "future315"
-sources = ["src/future315.pyx"]
-
 [tool.pyright]
 ignore = ["**/*.pyx"]
 
-[tool.ruff.lint]
-exclude = ["**/*.pyx"]
-ignore = ["I001"]
+[tool.ruff]
+exclude = ["**/*.pyx", "**/*.pyi"]

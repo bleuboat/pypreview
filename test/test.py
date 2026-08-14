@@ -1,4 +1,4 @@
-from future315 import frozendict, sentinel
+from pypreview.py315 import *
 
 frozen = frozendict({1: 1, 2: 3, 5: 8})
 print(frozen)

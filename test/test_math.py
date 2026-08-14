@@ -1,0 +1,20 @@
+from pypreview.py316 import math
+print(math.sinpi(0))
+print(math.sinpi(0.5))
+print(math.sinpi(1))
+print(math.cospi(0))
+print(math.cospi(0.5))
+print(math.cospi(1))
+print(math.tanpi(0))
+print(math.tanpi(1))
+
+print("----")
+
+print(math.asin(1) / math.pi)
+print(math.asinpi(1))
+print(math.acos(0) / math.pi)
+print(math.acospi(0))
+print(math.atan(1) / math.pi)
+print(math.atanpi(1))
+print(math.atan2(1, 1) / math.pi)
+print(math.atan2pi(1, 1))

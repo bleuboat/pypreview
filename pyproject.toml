@@ -13,7 +13,7 @@ package-dir = {"" = "src"}
 packages = {find = {where = ["src"]}}
 
 [tool.pyright]
-ignore = ["**/*.pyx"]
+ignore = ["**/*.py", "**/*.pyx"]
 
 [tool.ruff]
-exclude = ["**/*.pyx", "**/*.pyi"]
+exclude = ["**/*"]

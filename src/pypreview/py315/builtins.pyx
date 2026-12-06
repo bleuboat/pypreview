@@ -154,13 +154,3 @@ cdef class sentinel:
 
     def __ror__(self, other, /):
         return typing.Union[other, self]
-
-    def __eq__(self, value):
-        if not isinstance(value, sentinel):
-            return False
-        return self.name == (<sentinel>value).name
-
-    def __ne__(self, value):
-        if not isinstance(value, sentinel):
-            return True
-        return self.name != (<sentinel>value).name

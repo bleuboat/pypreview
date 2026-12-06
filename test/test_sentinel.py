@@ -8,7 +8,7 @@ MISSING.__module__ = "builtins"
 print(MISSING.__module__)
 
 def example(default: int | MISSING = MISSING):
-    if default == MISSING:
+    if default is MISSING:
         default = 0
     return default
 
